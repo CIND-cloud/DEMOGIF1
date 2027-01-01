@@ -1,0 +1,237 @@
+<!-- 👇 Backer Tiers & Rewards Section (黃色貼紙版) 👇 -->
+<style>
+  /* 外層：黃色網格背景，只留少少邊距 */
+  .tiers-section {
+    width: 100%;
+    background-color: var(--yellow, #FFE156);
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,0,0,.04) 39px, rgba(0,0,0,.04) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,0,0,.04) 39px, rgba(0,0,0,.04) 40px);
+    padding: 40px 20px; /* 👈 上下 40px，左右 20px */
+    display: flex;
+    justify-content: center;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    box-sizing: border-box;
+  }
+
+  /* 限制內容最大寬度，確保左右留白 */
+  .tiers-container {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .tiers-header {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    color: #1E3A8A;
+    margin-bottom: 30px;
+    background: #E0E7FF;
+    padding: 15px;
+    border-radius: 12px;
+    border: 3px solid var(--black, #0D0D0D);
+    box-shadow: 4px 4px 0 0 var(--black, #0D0D0D);
+  }
+
+  .tiers-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 3px solid var(--black, #0D0D0D);
+    box-shadow: 4px 4px 0 0 var(--black, #0D0D0D);
+    display: flex;
+    gap: 16px;
+    position: relative;
+    text-align: left;
+  }
+
+  .tiers-card:last-child {
+    margin-bottom: 0; /* 最後一張卡取消底部邊距，令黃色邊框睇落更均勻 */
+  }
+
+  .tiers-price-tag {
+    width: 70px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    color: #fff;
+    flex-shrink: 0;
+    margin-top: 4px;
+    border: 2px solid var(--black, #0D0D0D);
+  }
+
+  .tiers-price-tag.t1 { background: #94A3B8; color: var(--black, #0D0D0D); }
+  .tiers-price-tag.t2 { background: #F5D000; color: var(--black, #0D0D0D); }
+  .tiers-price-tag.t3 { background: #FF8C00; color: var(--black, #0D0D0D); }
+  .tiers-price-tag.t4 { background: #00E676; color: var(--black, #0D0D0D); }
+
+  .tiers-content {
+    flex: 1;
+  }
+
+  .tiers-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .tiers-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1E293B;
+  }
+
+  .tiers-icon {
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .tiers-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    border: 1.5px solid var(--black, #0D0D0D);
+  }
+  .tiers-tag.t1 { background: #F1F5F9; color: var(--black, #0D0D0D); }
+  .tiers-tag.t2 { background: #FEF9C3; color: var(--black, #0D0D0D); }
+  .tiers-tag.t3 { background: #FFEDD5; color: var(--black, #0D0D0D); }
+  .tiers-tag.t4 { background: #DCFCE7; color: var(--black, #0D0D0D); }
+
+  .tiers-desc {
+    font-size: 13.5px;
+    color: #64748B;
+    margin-bottom: 12px;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  .tiers-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tiers-list li {
+    font-size: 13.5px;
+    color: #334155;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  .tiers-list li::before {
+    content: '✔';
+    color: #3B82F6;
+    font-weight: 900;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .tiers-highlight {
+    background: rgba(59, 130, 246, 0.1);
+    padding: 4px 8px;
+    border-radius: 6px;
+    border-left: 3px solid #3B82F6;
+  }
+</style>
+
+<!-- 外層包住黃色背景同網格 -->
+<div class="tiers-section">
+  <div class="tiers-container" id="backer-tiers">
+    
+    <div class="tiers-header">Backer Tiers & Rewards</div>
+
+    <!-- Tier 1 -->
+    <div class="tiers-card">
+      <div class="tiers-price-tag t1">$79</div>
+      <div class="tiers-content">
+        <div class="tiers-title-row">
+          <div class="tiers-title">Early Bird</div>
+          <div class="tiers-icon">⏰</div>
+        </div>
+        <div class="tiers-tag t1">⭐ Early Bird</div>
+        <p class="tiers-desc">Lock in the lowest price for a full year of CIND.</p>
+        <ul class="tiers-list">
+          <li>1-Year Full Access to the Neo-Game UI</li>
+          <li>Full Double-Entry Bookkeeping Engine</li>
+          <li>Local Data Ownership & Export</li>
+          <li><span class="tiers-highlight">Name on Supporter Wall 👑</span></li>
+          <li style="color: #94A3B8; font-style: italic;">(Digital Access Only)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tier 2 -->
+    <div class="tiers-card">
+      <div class="tiers-price-tag t2">$99</div>
+      <div class="tiers-content">
+        <div class="tiers-title-row">
+          <div class="tiers-title">Early Supporter</div>
+          <div class="tiers-icon">🚀</div>
+        </div>
+        <div class="tiers-tag t2">🔥 Most Popular</div>
+        <p class="tiers-desc">The perfect choice for consistent bookkeeping.</p>
+        <ul class="tiers-list">
+          <li>1-Year Full Access to the Neo-Game UI</li>
+          <li>All Core Features Included</li>
+          <li><span class="tiers-highlight">Name on Supporter Wall 👑</span></li>
+          <li style="color: #94A3B8; font-style: italic;">(Digital Access Only)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tier 3 -->
+    <div class="tiers-card">
+      <div class="tiers-price-tag t3">$129</div>
+      <div class="tiers-content">
+        <div class="tiers-title-row">
+          <div class="tiers-title">Premium Backer</div>
+          <div class="tiers-icon">🪙</div>
+        </div>
+        <div class="tiers-tag t3">💎 Best Value</div>
+        <p class="tiers-desc">Elevate your bookkeeping with exclusive physical rewards.</p>
+        <ul class="tiers-list">
+          <li>1-Year Full Access to the Neo-Game UI</li>
+          <li>All Core Features Included</li>
+          <li><span class="tiers-highlight">Name on Backer Wall 👑🪙</span></li>
+          <li>1 Physical Thank-you Gift</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tier 4 -->
+    <div class="tiers-card">
+      <div class="tiers-price-tag t4">$299</div>
+      <div class="tiers-content">
+        <div class="tiers-title-row">
+          <div class="tiers-title">Ultimate Founder</div>
+          <div class="tiers-icon">💎</div>
+        </div>
+        <div class="tiers-tag t4">👑 Founding</div>
+        <p class="tiers-desc">For those who want the full founder experience and exclusive physical perks.</p>
+        <ul class="tiers-list">
+          <li>3-Year Full Access to the Neo-Game UI</li>
+          <li>All Core Features Included</li>
+          <li><span class="tiers-highlight">Name on Wall of Love 👑💎</span></li>
+          <li>3 Physical Thank-you Gifts</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- 👆 Backer Tiers & Rewards Section 完 👆 -->
